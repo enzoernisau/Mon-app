@@ -8,58 +8,53 @@ const loginStyles = {
   justifyContent: 'center',
   background: 'linear-gradient(120deg, #f5f7fa 0%, #c3cfe2 100%)',
   fontFamily: 'Roboto, Arial, sans-serif',
-  position: 'relative',
-  overflow: 'hidden',
+  padding: '0',
 };
 
-// Les courbes ont été supprimées, fond épuré
 const cardStyles = {
   background: '#fff',
-  padding: '2.5rem 2.5rem 2rem 2.5rem',
   borderRadius: '18px',
-  boxShadow: '0 4px 24px rgba(44,83,100,0.10)',
-  width: '100%',
+  boxShadow: '0 8px 32px rgba(0,0,0,0.12)',
+  padding: '2rem 1rem',
+  width: '95vw',
   maxWidth: '370px',
-  textAlign: 'center',
-  border: '1px solid #eaeaea',
-  opacity: 1,
+  display: 'flex',
+  flexDirection: 'column',
+  alignItems: 'center',
 };
 
 const inputStyles = {
   width: '100%',
-  padding: '0.75rem',
-  margin: '0.5rem 0 1rem 0',
+  padding: '0.8rem',
+  margin: '0.5rem 0 1.2rem 0',
   borderRadius: '8px',
-  border: '1px solid #eaeaea',
+  border: '1px solid #c3cfe2',
   fontSize: '1rem',
-  background: '#f7f7f7',
-  color: '#222831',
-  boxShadow: 'none',
+  outline: 'none',
+  boxSizing: 'border-box',
 };
 
 const labelStyles = {
-  display: 'block',
-  marginBottom: '0.25rem',
+  color: '#222831',
   fontWeight: 'bold',
-  color: '#2c5364',
-  textAlign: 'left',
-  letterSpacing: '0.5px',
+  fontSize: '1rem',
+  marginBottom: '0.2rem',
+  display: 'block',
 };
 
 const buttonStyles = {
   width: '100%',
-  padding: '0.85rem',
   background: 'linear-gradient(90deg, #ff6e40 0%, #ffb86c 100%)',
   color: '#fff',
   border: 'none',
-  borderRadius: '10px',
+  borderRadius: '8px',
+  padding: '0.9rem',
   fontWeight: 'bold',
   fontSize: '1.1rem',
-  cursor: 'pointer',
   boxShadow: '0 2px 8px rgba(255,110,64,0.10)',
-  letterSpacing: '1px',
-  textTransform: 'uppercase',
-  transition: 'transform 0.2s, box-shadow 0.2s',
+  cursor: 'pointer',
+  marginTop: '1rem',
+  transition: 'all 0.2s',
 };
 
 function App() {
@@ -67,6 +62,7 @@ function App() {
   const [password, setPassword] = useState('');
   const [submitted, setSubmitted] = useState(false);
   const [page, setPage] = useState('login');
+  const [menuOpen, setMenuOpen] = useState(false);
 
   // Simulated hidden database (in-memory, not visible to user)
   const [db, setDb] = useState([]);
@@ -79,7 +75,10 @@ function App() {
   };
 
   // Navigation handler
-  const handleNav = (target) => setPage(target);
+  const handleNav = (target) => {
+    setPage(target);
+    setMenuOpen(false);
+  };
 
   if (page === 'login') {
     return (
@@ -121,22 +120,35 @@ function App() {
     );
   }
 
-  // Menu inspiré de Strava
+  // Menu mobile avec hamburger
   return (
-    <div style={{ background: '#111', minHeight: '100vh', fontFamily: 'Roboto, Arial, sans-serif' }}>
-      <nav style={{ display: 'flex', alignItems: 'center', padding: '0 2rem', height: '64px', background: '#000', borderBottom: '1px solid #222' }}>
+    <div style={{ background: 'linear-gradient(120deg, #f5f7fa 0%, #c3cfe2 100%)', minHeight: '100vh', fontFamily: 'Roboto, Arial, sans-serif', position: 'relative', maxWidth: '430px', margin: '0 auto', boxShadow: '0 0 24px 0 rgba(0,0,0,0.08)' }}>
+      <nav style={{ display: 'flex', alignItems: 'center', padding: '0 1rem', height: '64px', background: '#222831', borderBottom: '1px solid #ff6e40', position: 'relative' }}>
         <span
-          style={{ color: '#fff', fontWeight: 'bold', fontSize: '2rem', letterSpacing: '2px', marginRight: '2rem', fontFamily: 'Arial Black, Arial, sans-serif', textTransform: 'uppercase', cursor: 'pointer' }}
+          style={{ color: '#ff6e40', fontWeight: 'bold', fontSize: '2rem', letterSpacing: '2px', fontFamily: 'Arial Black, Arial, sans-serif', textTransform: 'uppercase', cursor: 'pointer' }}
           onClick={() => page !== 'menu' ? setPage('menu') : null}
         >PACE&nbsp;UP</span>
-        <div style={{ display: 'flex', gap: '6rem', flex: 1, justifyContent: 'center' }}>
-          <span style={{ color: '#fff', fontSize: '1.1rem', cursor: 'pointer' }} onClick={() => handleNav('activites')}>Mes activités</span>
-          <span style={{ color: '#fff', fontSize: '1.1rem', cursor: 'pointer' }} onClick={() => handleNav('mon-classement')}>Mon classement</span>
-          <span style={{ color: '#fff', fontSize: '1.1rem', cursor: 'pointer' }} onClick={() => handleNav('classement-general')}>Classement général</span>
-          <span style={{ color: '#fff', fontSize: '1.1rem', cursor: 'pointer' }} onClick={() => handleNav('missions')}>Missions</span>
-        </div>
+        <button
+          style={{ background: 'none', border: 'none', marginLeft: 'auto', cursor: 'pointer', padding: '0.5rem' }}
+          onClick={() => setMenuOpen(!menuOpen)}
+          aria-label="Ouvrir le menu"
+        >
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+            <rect y="7" width="32" height="3.5" rx="2" fill="#ff6e40" />
+            <rect y="14" width="32" height="3.5" rx="2" fill="#ff6e40" />
+            <rect y="21" width="32" height="3.5" rx="2" fill="#ff6e40" />
+          </svg>
+        </button>
+        {menuOpen && (
+          <div style={{ position: 'absolute', top: '64px', right: 0, left: 0, background: '#fff', boxShadow: '0 8px 32px rgba(0,0,0,0.12)', borderRadius: '0 0 18px 18px', zIndex: 10, display: 'flex', flexDirection: 'column', alignItems: 'center', padding: '1.5rem 0' }}>
+            <span style={{ color: '#222831', background: '#ffb86c', borderRadius: '6px', padding: '1rem 2rem', fontSize: '1.2rem', cursor: 'pointer', fontWeight: 'bold', marginBottom: '1rem', width: '90vw', maxWidth: '370px', textAlign: 'center' }} onClick={() => handleNav('activites')}>Mes activités</span>
+            <span style={{ color: '#222831', background: '#ffb86c', borderRadius: '6px', padding: '1rem 2rem', fontSize: '1.2rem', cursor: 'pointer', fontWeight: 'bold', marginBottom: '1rem', width: '90vw', maxWidth: '370px', textAlign: 'center' }} onClick={() => handleNav('mon-classement')}>Mon classement</span>
+            <span style={{ color: '#222831', background: '#ffb86c', borderRadius: '6px', padding: '1rem 2rem', fontSize: '1.2rem', cursor: 'pointer', fontWeight: 'bold', marginBottom: '1rem', width: '90vw', maxWidth: '370px', textAlign: 'center' }} onClick={() => handleNav('classement-general')}>Classement général</span>
+            <span style={{ color: '#222831', background: '#ffb86c', borderRadius: '6px', padding: '1rem 2rem', fontSize: '1.2rem', cursor: 'pointer', fontWeight: 'bold', width: '90vw', maxWidth: '370px', textAlign: 'center' }} onClick={() => handleNav('missions')}>Missions</span>
+          </div>
+        )}
       </nav>
-      <main style={{ color: '#fff', padding: '4rem 0', textAlign: 'center', minHeight: 'calc(100vh - 64px)' }}>
+      <main style={{ color: '#222831', padding: '2rem 0', textAlign: 'center', minHeight: 'calc(100vh - 64px)' }}>
         {/* Pages secondaires sans titre ni texte */}
       </main>
     </div>
